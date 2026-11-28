@@ -69,32 +69,6 @@ The Tollbooth ecosystem is a three-party protocol spanning three repositories:
 | [tollbooth-dpyc](https://github.com/lonniev/tollbooth-dpyc) | The booth — operator-side credit ledger, BTCPay client, tool gating |
 | [thebrain-mcp](https://github.com/lonniev/thebrain-mcp) | The first city — reference MCP server powered by Tollbooth |
 
-### The Wider DPYC Federation
-
-The three-party protocol above is the core, but the Authority certifies a wider federation of independent MCP services, all built on the same `tollbooth-dpyc` SDK:
-
-| Repo | Role |
-|------|------|
-| [tollbooth-dpyc](https://github.com/lonniev/tollbooth-dpyc) | Shared SDK — crypto, vault, auth, pricing, audit |
-| [dpyc-community](https://github.com/lonniev/dpyc-community) | Governance registry — `members/read-only-lookup-cache.json`, GOVERNANCE.md, CI validation |
-| [dpyc-oracle](https://github.com/lonniev/dpyc-oracle) | Free community concierge — membership, governance, onboarding answers |
-| [tollbooth-authority](https://github.com/lonniev/tollbooth-authority) | This repo — certification backbone, Schnorr certs, fee ledger |
-| [tollbooth-sample](https://github.com/lonniev/tollbooth-sample) | Reference template for new operators |
-| [tollbooth-pricing-studio](https://github.com/lonniev/tollbooth-pricing-studio) | Pricing editor — native iOS, Nostr DMs |
-| [cypher-mcp](https://github.com/lonniev/cypher-mcp) | Monetized graph answers — named Cypher over Neo4j/AuraDB |
-| [schwab-mcp](https://github.com/lonniev/schwab-mcp) | Charles Schwab brokerage data |
-| [thebrain-mcp](https://github.com/lonniev/thebrain-mcp) | TheBrain knowledge-graph access |
-| [excalibur-mcp](https://github.com/lonniev/excalibur-mcp) | X/Twitter posting |
-| [taxsort-mcp](https://github.com/lonniev/taxsort-mcp) | Tax sorting + classification |
-| [optionality-mcp](https://github.com/lonniev/optionality-mcp) | Options analytics |
-| [goodearth-mcp](https://github.com/lonniev/goodearth-mcp) | Climate analytics for small farms |
-| [beesknees-mcp](https://github.com/lonniev/beesknees-mcp) | The Bee's Knees race game |
-| [roastify-mcp](https://github.com/lonniev/roastify-mcp) | Roastify coffee catalog + packaging artwork |
-| [ChartRemotely-mcp](https://github.com/lonniev/ChartRemotely-mcp) | Drives a desktop chart through a paired agent |
-| [tollbooth-web](https://github.com/lonniev/tollbooth-web) | Shared browser SDK for operator front ends |
-| [tollbooth-oauth2-collector](https://github.com/lonniev/tollbooth-oauth2-collector) | Shared OAuth2 callback collector (community Advocate) |
-| [tollbooth-shortlinks](https://github.com/lonniev/tollbooth-shortlinks) | URL shortener utility |
-
 ### How It Works
 
 1. **Adopt.** An operator calls `request_adoption(authority_npub=..., service_url=..., display_name=...)` on its **own** MCP, signing the request with its nsec. Its service delivers the request to the Authority, which records it as pending and notifies its owner. The owner approves it with `approve_operator_request` (or turns it down with `reject_operator_request`); approval creates the operator's ledger entry, provisions its isolated Neon schema and registers it through the Oracle.
