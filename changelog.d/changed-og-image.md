@@ -1,0 +1,1 @@
+- A 1200×630 social-preview image, `assets/og-image.png`: a wholesaler's study with a brass cash box of tokens, an open ledger and a coffee cup, under the headline "Buy the sats you resell." Upload it by hand in repo Settings → Social preview.
