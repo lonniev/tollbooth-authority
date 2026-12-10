@@ -90,7 +90,6 @@ runtime = OperatorRuntime(
     vault_source="env",     # Authority arrives with its own Neon
     purchase_mode="auto",   # derive direct/certified from the registry chain
     service_name="Tollbooth Authority",
-    ots_enabled=True,
     operator_credential_template=OPERATOR_CREDENTIAL_TEMPLATE,
     # Connections authenticate as holders: each npub proven through one stays
     # with it, so tool calls pass only the npub.

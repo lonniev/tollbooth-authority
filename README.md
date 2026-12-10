@@ -44,7 +44,6 @@ runtime = OperatorRuntime(
     vault_source="env",               # Authority arrives with its own Neon
     purchase_mode="auto",             # derive direct/certified from the registry chain
     service_name="Tollbooth Authority",
-    ots_enabled=True,
     operator_credential_template=OPERATOR_CREDENTIAL_TEMPLATE,
 )
 register_standard_tools(mcp, "authority", runtime, ...)
@@ -95,10 +94,6 @@ Parent Authority relationships live in the `dpyc-community` registry — each Au
 
 `certify_credits` is registered as a `@runtime.paid_tool` with 2% ad valorem pricing on the `amount_sats` parameter (minimum 10 sats). The fee is debited by the decorator, and the cost is read from `runtime._last_debit_cost` — no double computation.
 
-### OTS Notarization
-
-OpenTimestamps notarization is enabled (`ots_enabled=True` on the runtime). Ledger state can be notarized and verified through the standard `notarize_ledger` and `get_notarization_proof` tools provided by the wheel.
-
 ### Anti-Replay (ReplayTracker)
 
 Every certificate includes a unique JTI (JWT ID). The Authority tracks seen JTIs in an in-memory ordered dict with TTL-based pruning. This prevents certificate replay attacks even if a certificate is intercepted before expiration.
@@ -108,7 +103,7 @@ Every certificate includes a unique JTI (JWT ID). The Authority tracks seen JTIs
 All tools are now wheel-defined and registered by the two `register_*_tools` calls in `server.py`. For the full canonical tables (Authority tools mounted by `register_authority_tools`, standard tools mounted by `register_standard_tools`) see the [`tollbooth-dpyc` README](https://github.com/lonniev/tollbooth-dpyc#authority-extension-tollboothauthority). The short version:
 
 - **Authority tools** (Schnorr cert signing, operator lifecycle, 3-step Authority onboarding, registry membership check) — `register_authority_tools(mcp, runtime)`. This set also includes the owner's **request queue**: `receive_adoption_request` (where an operator's adoption request arrives), `list_operator_requests`, `approve_operator_request` and `reject_operator_request`. The queue holds two kinds of request, an adoption and an update to an operator's registry entry (`update_operator`, which the operator calls and the owner approves). `deregister_operator` needs no approval: either the operator (leaving) or the Authority's owner (disowning it) may call it alone. `repair_operator_schema` is the owner's repair of a tenant's table ownership.
-- **The standard tools** (credit/payment, identity, secure courier, npub proof, pricing model, OpenTimestamps notarization, oracle delegation) — `register_standard_tools(mcp, "authority", runtime, ...)`.
+- **The standard tools** (credit/payment, identity, secure courier, npub proof, pricing model, oracle delegation) — `register_standard_tools(mcp, "authority", runtime, ...)`.
 
 Every tool that takes `npub` requires the connection to prove it, and each request acts as exactly one npub. A request signed with that npub's nsec (NIP-98) proves it. A keyless client connects as an OAuth *holder* and proves the npub into its wallet once, with `request_npub_proof`, a reply to the DM, then `receive_npub_proof`. Owner-only tools require the request to prove the Authority's own npub. No proof travels in a tool argument.
 
