@@ -1,0 +1,1 @@
+- The Official MCP Registry name moves to `com.tollbooth-dpyc/*`.

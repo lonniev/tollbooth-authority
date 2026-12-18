@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.lonniev/tollbooth-authority",
+  "name": "com.tollbooth-dpyc/tollbooth-authority",
   "title": "Tollbooth Authority",
   "description": "Tollbooth Authority — Certified Purchase Order Service for Tollbooth DPYC™ Operators",
   "websiteUrl": "https://cafe.tollbooth-dpyc.com/products/tollbooth-authority",
