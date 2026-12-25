@@ -1,0 +1,1 @@
+- tollbooth-dpyc 0.144.0 → 0.145.0 (`tollbooth-dpyc[nostr,telemetry]==0.145.0`). 0.145.0 drops `network_vendor_spend`'s one-hour snapshot when Authority operator credentials are delivered, rotated, rejected, or forgotten, so a newly vaulted vendor key shows up on the next read. `force_refresh` still skips a fresh cache and replaces the stored snapshot.
