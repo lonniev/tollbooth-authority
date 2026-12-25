@@ -1,0 +1,1 @@
+- tollbooth-dpyc 0.143.0 → 0.144.0 (`tollbooth-dpyc[nostr,telemetry]==0.144.0`). 0.144.0 restores a self-DM Secure Courier channel's one-time delivery key from the vault `__pending__` record before draining the pinned relay, even when the pending nonce is already in memory. If that key cannot be restored, `receive()` returns a specific error asking for a fresh courier channel.
